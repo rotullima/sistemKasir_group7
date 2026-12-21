@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class kasir {
@@ -18,6 +19,16 @@ public class kasir {
             System.out.println((i + 1) + ". " + barang[i]);
         }
         System.out.println("6. Selesai");
+        System.out.print("Silakan masukkan pilihan= ");
+        return bacaInt(input);
+    }
+
+    public static int tampilMenu(Scanner input, List<Admin.Produk> barang) {
+        System.out.println("\nMenu Barang");
+        for (int i = 0; i < barang.size(); i++) {
+            System.out.println((i + 1) + ". " + barang.get(i).getNama());
+        }
+        System.out.println((barang.size() + 1) + ". Selesai");
         System.out.print("Silakan masukkan pilihan= ");
         return bacaInt(input);
     }
@@ -43,6 +54,12 @@ public class kasir {
 
     public static int pesanSate(Scanner input, String barang,
             int harga, ArrayList<String> nota) {
+        return pesanSate(input, barang, harga, nota, null);
+    }
+
+    private static int pesanSate(Scanner input, String barang,
+            int harga, ArrayList<String> nota,
+            ArrayList<Owner.ItemPenjualan> itemPenjualan) {
 
         System.out.println(barang);
         int jumlah;
@@ -59,6 +76,9 @@ public class kasir {
 
         nota.add(barang + " | " + jumlah + " tusuk x Rp" + harga
                 + " + tambahan Rp" + tambahan + " = Rp" + sub);
+        if (itemPenjualan != null) {
+            itemPenjualan.add(new Owner.ItemPenjualan(barang, jumlah));
+        }
 
         return sub;
     }
@@ -101,12 +121,8 @@ public class kasir {
 
     public static void jalankan(Scanner input) {
         ArrayList<String> nota = new ArrayList<>();
-
-        String[] barang = {
-                "Sate Ayam", "Sate Kambing", "Sate Kelinci",
-                "Sate Sapi", "Sate Usus"
-        };
-        int[] harga = { 1500, 3000, 3000, 4000, 2000 };
+        ArrayList<Owner.ItemPenjualan> itemPenjualan = new ArrayList<>();
+        List<Admin.Produk> barang = Admin.getProduk();
 
         int total = 0;
         int pilih;
@@ -114,18 +130,21 @@ public class kasir {
         do {
             pilih = tampilMenu(input, barang);
 
-            if (pilih >= 1 && pilih <= 5) {
-                total += pesanSate(input, barang[pilih - 1], harga[pilih - 1], nota);
-            } else if (pilih == 6) {
+            if (pilih >= 1 && pilih <= barang.size()) {
+                Admin.Produk produk = barang.get(pilih - 1);
+                total += pesanSate(input, produk.getNama(),
+                        produk.getHarga(), nota, itemPenjualan);
+            } else if (pilih == barang.size() + 1) {
                 if (nota.isEmpty()) {
                     System.out.println("Tidak ada pesanan.");
                 } else {
                     cetakNota(nota, total);
                     pembayaran(input, total);
+                    Owner.catatPenjualan(itemPenjualan, total);
                 }
             } else {
                 System.out.println("Tidak valid");
             }
-        } while (pilih != 6);
+        } while (pilih != barang.size() + 1);
     }
 }

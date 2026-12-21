@@ -21,7 +21,26 @@ public class App {
         System.out.println("Kasir Sate Abah");
 
         if (login(input)) {
-            kasir.jalankan(input);
+            int pilihan;
+            do {
+                System.out.println("\nPilih layanan");
+                System.out.println("1. Kasir");
+                System.out.println("2. Admin");
+                System.out.println("3. Owner");
+                System.out.println("4. Keluar");
+                System.out.print("Pilih menu: ");
+                pilihan = kasir.bacaInt(input);
+
+                if (pilihan == 1) {
+                    kasir.jalankan(input);
+                } else if (pilihan == 2) {
+                    Admin.jalankan(input);
+                } else if (pilihan == 3) {
+                    Owner.jalankan(input);
+                } else if (pilihan != 4) {
+                    System.out.println("Pilihan tidak valid.");
+                }
+            } while (pilihan != 4);
         } else {
             System.out.println("Akses ditolak.");
         }
