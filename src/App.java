@@ -2,17 +2,26 @@ import java.util.Scanner;
 
 public class App {
 
-    public static boolean login(Scanner input) {
-        final int PIN = 123;
+    public static int login(Scanner input) {
         for (int percobaan = 1; percobaan <= 3; percobaan++) {
             System.out.print("Masukkan PIN: ");
-            if (input.nextInt() == PIN) {
-                System.out.println("Selamat Datang");
-                return true;
+            int pin = input.nextInt();
+
+            if (pin == 123) {
+                System.out.println("Selamat Datang, Kasir!");
+                return 1;
             }
-            System.out.println("PIN salah (" + percobaan + "/3)");
+            if (pin == 456) {
+                System.out.println("Selamat Datang, Admin!");
+                return 2;
+            }
+            if (pin == 789) {
+                System.out.println("Selamat Datang, Owner!");
+                return 3;
+            }
+            System.out.println("PIN salah. Percobaan ke-" + percobaan + " dari 3.");
         }
-        return false;
+        return 0;
     }
 
     public static void main(String[] args) {
@@ -20,27 +29,13 @@ public class App {
 
         System.out.println("Kasir Sate Abah");
 
-        if (login(input)) {
-            int pilihan;
-            do {
-                System.out.println("\nPilih layanan");
-                System.out.println("1. Kasir");
-                System.out.println("2. Admin");
-                System.out.println("3. Owner");
-                System.out.println("4. Keluar");
-                System.out.print("Pilih menu: ");
-                pilihan = input.nextInt();
-
-                if (pilihan == 1) {
-                    kasir.jalankan(input);
-                } else if (pilihan == 2) {
-                    Admin.jalankan(input);
-                } else if (pilihan == 3) {
-                    Owner.jalankan(input);
-                } else if (pilihan != 4) {
-                    System.out.println("Pilihan tidak valid.");
-                }
-            } while (pilihan != 4);
+        int role = login(input);
+        if (role == 1) {
+            kasir.jalankan(input);
+        } else if (role == 2) {
+            Admin.jalankan(input);
+        } else if (role == 3) {
+            Owner.jalankan(input);
         } else {
             System.out.println("Akses ditolak.");
         }
