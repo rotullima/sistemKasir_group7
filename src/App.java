@@ -6,7 +6,7 @@ public class App {
         final int PIN = 123;
         for (int percobaan = 1; percobaan <= 3; percobaan++) {
             System.out.print("Masukkan PIN: ");
-            if (kasir.bacaInt(input) == PIN) {
+            if (input.nextInt() == PIN) {
                 System.out.println("Selamat Datang");
                 return true;
             }
@@ -29,7 +29,7 @@ public class App {
                 System.out.println("3. Owner");
                 System.out.println("4. Keluar");
                 System.out.print("Pilih menu: ");
-                pilihan = kasir.bacaInt(input);
+                pilihan = input.nextInt();
 
                 if (pilihan == 1) {
                     kasir.jalankan(input);

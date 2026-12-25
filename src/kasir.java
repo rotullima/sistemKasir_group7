@@ -4,15 +4,6 @@ import java.util.Scanner;
 
 public class kasir {
 
-    // Baca angka dengan aman; ulangi sampai input valid
-    public static int bacaInt(Scanner input) {
-        while (!input.hasNextInt()) {
-            System.out.print("Input harus angka, coba lagi: ");
-            input.next();
-        }
-        return input.nextInt();
-    }
-
     public static int tampilMenu(Scanner input, String[] barang) {
         System.out.println("\nMenu Barang");
         for (int i = 0; i < barang.length; i++) {
@@ -20,7 +11,7 @@ public class kasir {
         }
         System.out.println("6. Selesai");
         System.out.print("Silakan masukkan pilihan= ");
-        return bacaInt(input);
+        return input.nextInt();
     }
 
     public static int tampilMenu(Scanner input, List<Admin.Produk> barang) {
@@ -30,14 +21,14 @@ public class kasir {
         }
         System.out.println((barang.size() + 1) + ". Selesai");
         System.out.print("Silakan masukkan pilihan= ");
-        return bacaInt(input);
+        return input.nextInt();
     }
 
     public static int addon(Scanner input) {
         while (true) {
             System.out.println("1. Sate saja\n2. Sate Lontong\n3. Sate Nasi");
             System.out.print("Silakan masukkan pilihan= ");
-            int pilih = bacaInt(input);
+            int pilih = input.nextInt();
 
             switch (pilih) {
                 case 1: return 0;
@@ -65,7 +56,7 @@ public class kasir {
         int jumlah;
         do {
             System.out.print("Jumlah tusuk= ");
-            jumlah = bacaInt(input);
+            jumlah = input.nextInt();
             if (jumlah <= 0) {
                 System.out.println("Jumlah harus lebih dari 0.");
             }
@@ -97,7 +88,7 @@ public class kasir {
 
         while (uang < total) {
             System.out.print("Masukkan uang pembayaran: Rp");
-            int tambahan = bacaInt(input);
+            int tambahan = input.nextInt();
 
             if (tambahan <= 0) {
                 System.out.println("Nominal tidak valid.");

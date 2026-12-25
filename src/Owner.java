@@ -124,7 +124,7 @@ public class Owner {
             System.out.println("3. Lihat pemasukan harian 7 hari terakhir");
             System.out.println("4. Kembali");
             System.out.print("Pilih menu: ");
-            pilihan = kasir.bacaInt(input);
+            pilihan = input.nextInt();
 
             switch (pilihan) {
                 case 1:

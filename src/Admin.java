@@ -120,11 +120,12 @@ public class Admin {
             System.out.println("\nMenu Admin");
             System.out.println("1. Tampilkan barang");
             System.out.println("2. Tambah barang");
-            System.out.println("3. Ubah barang (cari terlebih dahulu)");
+            System.out.println("3. Ubah barang");
             System.out.println("4. Hapus barang");
             System.out.println("5. Kembali");
             System.out.print("Pilih menu: ");
-            pilihan = bacaPilihan(input);
+            pilihan = input.nextInt();
+            input.nextLine();
 
             switch (pilihan) {
                 case 1:
@@ -174,7 +175,8 @@ public class Admin {
         }
 
         System.out.print("Pilih nomor barang: ");
-        int pilihan = bacaPilihan(input);
+        int pilihan = input.nextInt();
+        input.nextLine();
         if (pilihan < 1 || pilihan > hasil.size()) {
             System.out.println("Nomor barang tidak valid.");
             return null;
@@ -195,17 +197,12 @@ public class Admin {
     private static int bacaHarga(Scanner input) {
         while (true) {
             System.out.print("Harga barang (lebih dari 0): Rp");
-            int harga = bacaPilihan(input);
+            int harga = input.nextInt();
+            input.nextLine();
             if (harga > 0) {
                 return harga;
             }
             System.out.println("Harga harus lebih dari 0.");
         }
-    }
-
-    private static int bacaPilihan(Scanner input) {
-        int nilai = kasir.bacaInt(input);
-        input.nextLine();
-        return nilai;
     }
 }
